@@ -231,4 +231,8 @@ export const SERVICE_OPTIONS = [
   "No lo tengo claro, quiero un diagnóstico",
 ] as const;
 
-export const LOGO_SRC = "/vortica-logo.png";
+// BASE_URL es "/" en producción normal y "/Vortica-LandingPage/" en la versión de muestra (GitHub Pages).
+export const LOGO_SRC = `${import.meta.env.BASE_URL}vortica-logo.png`;
+
+/** Versión de muestra estática (GitHub Pages): sin servidor, el formulario no envía. */
+export const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === "true";

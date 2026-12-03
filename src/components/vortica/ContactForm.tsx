@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type FormEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
-import { CONTACT_CONFIG, SERVICE_OPTIONS } from "@/data/vortica";
+import { CONTACT_CONFIG, IS_STATIC_DEMO, SERVICE_OPTIONS } from "@/data/vortica";
 import {
   validateContactForm,
   type ContactFormErrors,
@@ -49,6 +49,13 @@ export function ContactForm() {
     const nextErrors = validateContactForm(values);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      return;
+    }
+
+    if (IS_STATIC_DEMO) {
+      toast.info(
+        "Esta es una versión de muestra: el envío se activa al publicar el sitio definitivo. Por ahora escríbenos por WhatsApp o correo.",
+      );
       return;
     }
 

@@ -32,3 +32,15 @@ Incluye validación en servidor, campo trampa anti-bots y límite de envíos por
 - `src/styles.css` — tokens de diseño, tipografía y animaciones.
 - `src/routes/api/contact.ts` + `src/lib/contact-submit.ts` — envío del formulario.
 - `roadmap.md` — pendientes.
+
+## Versión de muestra (GitHub Pages)
+
+Sitio estático sin servidor (el formulario queda en modo muestra). Se genera con:
+
+```bash
+bun run build:pages        # deja el sitio en dist-pages/ (base /Vortica-LandingPage/)
+```
+
+El contenido de `dist-pages/` se publica en la rama `gh-pages`
+(Settings → Pages → Deploy from a branch → `gh-pages` / root).
+Link: https://benja21-cmd.github.io/Vortica-LandingPage/

@@ -22,3 +22,4 @@
 - [x] Cifras de impacto con animación (contador escalonado + línea de acento) y escala de escritorio al 90 % (`font-size: 90%` desde 1024 px en `styles.css`).
 - [x] Menú: "El Ecosistema" antes de "Nosotros". Confirmación del formulario rediseñada con animación (check que se dibuja + pasos).
 - [x] Apps Script verificado (implementación activa, acceso "Cualquier usuario", responde y escribe en la hoja). Falta solo crear `GOOGLE_SCRIPT_URL` en Netlify.
+- [x] Versión de muestra estática para GitHub Pages (`bun run build:pages`, rama `gh-pages`).
