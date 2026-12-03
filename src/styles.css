@@ -1,0 +1,640 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-deep: var(--obsidian-deep);
+  --color-obsidian-surface: var(--obsidian-surface);
+  --color-obsidian-foreground: var(--obsidian-foreground);
+  --color-obsidian-muted: var(--obsidian-muted);
+  --color-obsidian-border: var(--obsidian-border);
+  --color-glacial: var(--glacial);
+  --color-glacial-hover: var(--glacial-hover);
+  --color-glacial-ink: var(--glacial-ink);
+  --color-steel: var(--steel);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.978 0.006 235);
+  --foreground: oklch(0.165 0.028 242);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.165 0.028 242);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.165 0.028 242);
+  --primary: oklch(0.51 0.105 216);
+  --primary-foreground: oklch(0.99 0.003 230);
+  --secondary: oklch(0.938 0.012 232);
+  --secondary-foreground: oklch(0.19 0.032 242);
+  --muted: oklch(0.946 0.01 232);
+  --muted-foreground: oklch(0.45 0.026 240);
+  --accent: oklch(0.925 0.025 212);
+  --accent-foreground: oklch(0.21 0.038 232);
+  --destructive: oklch(0.56 0.21 25);
+  --destructive-foreground: oklch(0.985 0.004 230);
+  --border: oklch(0.88 0.014 234);
+  --input: oklch(0.88 0.014 234);
+  --ring: oklch(0.58 0.105 210);
+  --chart-1: oklch(0.55 0.115 212);
+  --chart-2: oklch(0.38 0.075 240);
+  --chart-3: oklch(0.76 0.095 204);
+  --chart-4: oklch(0.65 0.08 228);
+  --chart-5: oklch(0.28 0.05 244);
+  --sidebar: oklch(0.978 0.006 235);
+  --sidebar-foreground: oklch(0.165 0.028 242);
+  --sidebar-primary: oklch(0.51 0.105 216);
+  --sidebar-primary-foreground: oklch(0.99 0.003 230);
+  --sidebar-accent: oklch(0.938 0.012 232);
+  --sidebar-accent-foreground: oklch(0.19 0.032 242);
+  --sidebar-border: oklch(0.88 0.014 234);
+  --sidebar-ring: oklch(0.58 0.105 210);
+  --obsidian: oklch(0.135 0.026 244);
+  --obsidian-deep: oklch(0.105 0.022 246);
+  --obsidian-surface: oklch(0.185 0.029 242);
+  --obsidian-foreground: oklch(0.975 0.005 230);
+  --obsidian-muted: oklch(0.735 0.022 234);
+  --obsidian-border: oklch(0.98 0.008 230 / 12%);
+  --glacial: oklch(0.82 0.095 204);
+  --glacial-hover: oklch(0.875 0.088 204);
+  --glacial-ink: oklch(0.14 0.03 242);
+  --steel: oklch(0.34 0.058 240);
+  --whatsapp: oklch(0.61 0.16 152);
+  --whatsapp-foreground: oklch(0.99 0.004 152);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* El menú es fijo: evita que los anclajes dejen el título tapado. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: default;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+    user-select: text;
+  }
+}
+
+.vortica-hero-veil {
+  background:
+    linear-gradient(
+      95deg,
+      color-mix(in oklab, var(--obsidian-deep) 95%, transparent) 0%,
+      color-mix(in oklab, var(--obsidian) 82%, transparent) 44%,
+      color-mix(in oklab, var(--obsidian) 26%, transparent) 72%,
+      color-mix(in oklab, var(--obsidian-deep) 12%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--obsidian-deep) 52%, transparent) 0%,
+      transparent 28%,
+      color-mix(in oklab, var(--obsidian-deep) 88%, transparent) 100%
+    );
+}
+
+/*
+ * Animaciones
+ * - Entrada (al cargar): hero y menú, con @keyframes. No dependen de JavaScript.
+ * - Scroll: cada `.vortica-item` aparece una vez al entrar en pantalla
+ *   (ver RevealOnScroll). Solo opacidad + desplazamiento, sin will-change fijo.
+ * - Todo vive dentro de "no-preference": con "reducir movimiento" no se anima nada.
+ * - El estado oculto solo existe si la clase `js` está en <html> (la pone el script
+ *   del <head> y la quita a los 6 s si la hidratación no terminó): el contenido
+ *   nunca queda invisible.
+ */
+/* ---------- Escala en computador ----------
+ * En pantallas de escritorio todo se ve al 90 % del tamaño base (equivale a usar el
+ * navegador con zoom 90 %). Los tamaños están en rem, así que escalan juntos. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 90%;
+  }
+}
+
+/* ---------- Animaciones ----------
+ * Solo opacidad y desplazamiento (compuestos por GPU). Con "reducir movimiento" en el
+ * sistema se mantienen los fundidos suaves pero sin desplazamiento (--rise: 0). */
+:root {
+  --rise: 1.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --splash-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rise: 0px;
+  }
+}
+
+@keyframes vortica-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vortica-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Entrada al cargar (hero). --i define el orden; --splash-delay espera a la pantalla de entrada. */
+.vortica-enter {
+  animation: vortica-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--splash-delay) + var(--i, 0) * 90ms + 120ms);
+}
+
+.vortica-enter-fade {
+  animation: vortica-fade 1100ms ease-out both;
+  animation-delay: var(--splash-delay);
+}
+
+.vortica-nav-enter {
+  animation: vortica-fade 600ms ease-out both;
+  animation-delay: var(--splash-delay);
+}
+
+/* Entrada al hacer scroll. */
+.js .vortica-item {
+  opacity: 0;
+  transform: translate3d(0, var(--rise), 0);
+  transition:
+    opacity 650ms var(--ease-out),
+    transform 650ms var(--ease-out);
+}
+
+.js .vortica-item[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Barras de la metodología: se dibujan de izquierda a derecha. */
+.js .vortica-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out) 150ms;
+}
+
+.js .vortica-item[data-visible="true"] .vortica-bar {
+  transform: scaleX(1);
+}
+
+/* Móvil: recorridos y tiempos más cortos para que se sienta inmediato. */
+@media (max-width: 640px) {
+  :root {
+    --rise: 0.875rem;
+  }
+
+  .vortica-enter {
+    animation-duration: 550ms;
+    animation-delay: calc(var(--splash-delay) + var(--i, 0) * 60ms + 60ms);
+  }
+
+  .js .vortica-item {
+    transition-duration: 500ms;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  :root {
+    --rise: 0px;
+  }
+}
+
+/* ---------- Pantalla de entrada (logo girando) ----------
+ * Solo existe si el script del <head> marcó <html class="splash-active"> (una vez por
+ * sesión). Sin JS nunca se muestra. La línea de tiempo es 100 % CSS, así que no depende
+ * de que React hidrate. Solo anima transform y opacity (compuestos por GPU, sin repintados).
+ * Duración total: ~2,6 s. */
+.vortica-splash {
+  display: none;
+}
+
+html.splash-active {
+  --splash-delay: 2.1s;
+}
+
+html.splash-active.splash-skip {
+  --splash-delay: 0s;
+}
+
+html.splash-active .vortica-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  background: #fff;
+  color: oklch(0.3 0.07 252);
+  cursor: pointer;
+  animation: vortica-splash-out 500ms ease-in-out 2.1s forwards;
+}
+
+html.splash-active.splash-skip .vortica-splash {
+  animation: vortica-splash-out 250ms ease-in-out forwards;
+}
+
+/* Escenario con perspectiva: el isotipo gira sobre su eje vertical, como una bola. */
+.vortica-splash__stage {
+  perspective: 900px;
+}
+
+.vortica-splash__mark {
+  display: block;
+  width: clamp(112px, 24vw, 160px);
+  height: auto;
+  animation:
+    vortica-fade 350ms ease-out both,
+    vortica-splash-spin 1900ms cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+
+.vortica-splash__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  animation: vortica-fade 700ms ease-out 500ms both;
+}
+
+.vortica-splash__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em; /* compensa el espaciado de la última letra */
+  line-height: 1;
+}
+
+.vortica-splash__tag {
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 2.2vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+@keyframes vortica-splash-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(720deg);
+  }
+}
+
+@keyframes vortica-splash-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Reducir movimiento: sin giro, solo aparece y se va. */
+@media (prefers-reduced-motion: reduce) {
+  html.splash-active {
+    --splash-delay: 1.3s;
+  }
+
+  html.splash-active .vortica-splash {
+    animation-delay: 1.3s;
+  }
+
+  .vortica-splash__mark {
+    animation: vortica-fade 500ms ease-out both;
+  }
+
+  .vortica-splash__text {
+    animation-delay: 250ms;
+  }
+}
+
+/* ---------- Confirmación del formulario ---------- */
+.vortica-success {
+  position: relative;
+  overflow: hidden;
+  color: var(--glacial);
+  animation: vortica-success-in 600ms var(--ease-out) both;
+}
+
+.vortica-success::before {
+  content: "";
+  position: absolute;
+  top: -6rem;
+  left: -4rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, oklch(0.82 0.095 204 / 0.18), transparent);
+  pointer-events: none;
+  animation: vortica-fade 1200ms ease-out 200ms both;
+}
+
+.vortica-success > * {
+  position: relative;
+}
+
+.vortica-success__ring {
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: vortica-draw 750ms var(--ease-out) 150ms forwards;
+}
+
+.vortica-success__check {
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: vortica-draw 450ms var(--ease-out) 700ms forwards;
+}
+
+.vortica-success__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: oklch(0.82 0.095 204 / 0.35);
+  opacity: 0;
+  animation: vortica-pulse 1300ms ease-out 800ms both;
+}
+
+.vortica-success__step {
+  animation: vortica-rise 650ms var(--ease-out) var(--d, 0ms) both;
+}
+
+@keyframes vortica-success-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vortica-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vortica-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.vortica-section-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.vortica-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.vortica-btn-glacial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--glacial);
+  color: var(--glacial-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.vortica-btn-glacial:hover {
+  background-color: var(--glacial-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -10px color-mix(in oklab, var(--glacial) 48%, transparent);
+}
+
+.vortica-btn-glacial:disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.vortica-service-card {
+  position: relative;
+  background-color: var(--obsidian-surface);
+  border: 1px solid var(--obsidian-border);
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+
+.vortica-service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--glacial), transparent 75%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.vortica-service-card:hover {
+  border-color: color-mix(in oklab, var(--glacial) 38%, transparent);
+  transform: translateY(-3px);
+}
+
+.vortica-service-card:hover::before {
+  opacity: 1;
+}
+
+.vortica-input-dark {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--obsidian-foreground) 16%, transparent);
+  background-color: var(--obsidian-deep);
+  color: var(--obsidian-foreground);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.vortica-input-dark::placeholder {
+  color: color-mix(in oklab, var(--obsidian-muted) 68%, transparent);
+}
+
+.vortica-input-dark:focus {
+  outline: none;
+  border-color: var(--glacial);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--glacial) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vortica-btn-glacial,
+  .vortica-service-card {
+    transition: none;
+  }
+}
