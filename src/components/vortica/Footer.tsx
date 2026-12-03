@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { CONTACT_CONFIG, LOGO_SRC, NAV_LINKS } from "@/data/vortica";
 import { EmailLink } from "@/components/vortica/EmailLink";
@@ -122,6 +123,13 @@ export function Footer() {
 
           <div className="mt-8 border-t border-border pb-14 pt-5 text-center text-xs text-muted-foreground sm:mt-10 sm:pb-0 sm:pt-6">
             <span>© 2026 Vórtica Consultoría Estratégica · Todos los derechos reservados.</span>
+            <span aria-hidden="true"> · </span>
+            <Link
+              to="/privacidad"
+              className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              Política de privacidad
+            </Link>
           </div>
         </div>
       </footer>

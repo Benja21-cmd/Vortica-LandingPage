@@ -36,9 +36,13 @@ try {
   }
   if (!html.includes("Vórtica")) throw new Error("No se pudo renderizar la página de inicio.");
 
+  const privacy = await fetch(`http://localhost:${port}${base}privacidad`).then((r) => r.text());
+
   mkdirSync("dist-pages", { recursive: true });
   cpSync(".output/public", "dist-pages", { recursive: true });
   writeFileSync("dist-pages/index.html", html);
+  mkdirSync("dist-pages/privacidad", { recursive: true });
+  writeFileSync("dist-pages/privacidad/index.html", privacy);
   writeFileSync("dist-pages/404.html", html); // enlaces desconocidos vuelven a la landing
   writeFileSync("dist-pages/.nojekyll", "");
   if (!existsSync("dist-pages/assets")) throw new Error("Faltan los assets compilados.");

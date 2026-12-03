@@ -8,6 +8,7 @@ const GOOD = {
   phone: "+56 9 8765 4321",
   area: "Branding",
   message: "Queremos reordenar nuestra identidad de marca.",
+  consent: true,
 };
 
 const SCRIPT = "https://script.google.com/macros/s/AKfycbEJEMPLO-123_x/exec";
@@ -36,6 +37,17 @@ describe("/api/contact", () => {
       phone: GOOD.phone,
       message: "[Branding] " + GOOD.message,
     });
+  });
+
+  it("exige aceptar la política de privacidad", async () => {
+    const fetchImpl = vi.fn();
+    const res = await handleContactSubmission(
+      req({ ...GOOD, consent: false }),
+      { GOOGLE_SCRIPT_URL: SCRIPT },
+      fetchImpl as unknown as typeof fetch,
+    );
+    expect(res.status).toBe(400);
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("rechaza datos inválidos sin llamar al script", async () => {

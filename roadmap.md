@@ -23,3 +23,4 @@
 - [x] Menú: "El Ecosistema" antes de "Nosotros". Confirmación del formulario rediseñada con animación (check que se dibuja + pasos).
 - [x] Apps Script verificado (implementación activa, acceso "Cualquier usuario", responde y escribe en la hoja). Falta solo crear `GOOGLE_SCRIPT_URL` en Netlify.
 - [x] Versión de muestra estática para GitHub Pages (`bun run build:pages`, rama `gh-pages`).
+- [x] Preparado para somosvortica.cl: URL canónica y metadatos (og:image), sitemap/robots, tipografías autoalojadas (sin Google Fonts), política de privacidad (/privacidad) y casilla de consentimiento en el formulario.

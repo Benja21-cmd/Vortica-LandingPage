@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { CONTACT_CONFIG, IS_STATIC_DEMO, SERVICE_OPTIONS } from "@/data/vortica";
 import {
@@ -32,6 +33,8 @@ export function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
 
   function updateField<K extends keyof ContactFormValues>(key: K, value: ContactFormValues[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -47,8 +50,9 @@ export function ContactForm() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const nextErrors = validateContactForm(values);
-    if (Object.keys(nextErrors).length > 0) {
+    if (Object.keys(nextErrors).length > 0 || !consent) {
       setErrors(nextErrors);
+      setConsentError(!consent);
       return;
     }
 
@@ -67,6 +71,7 @@ export function ContactForm() {
       phone: values.phone.trim(),
       area: values.area,
       message: values.message.trim(),
+      consent: true,
       website: honeypot,
     };
 
@@ -182,6 +187,7 @@ export function ContactForm() {
             type="button"
             onClick={() => {
               setValues(INITIAL_VALUES);
+              setConsent(false);
               setSubmitted(false);
             }}
             className="self-start border-b border-glacial/60 pb-1 text-sm font-semibold text-glacial transition-colors hover:border-glacial sm:self-auto"
@@ -332,6 +338,37 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.message)}
         />
         {errors.message && <p className="mt-1.5 text-xs text-glacial">{errors.message}</p>}
+      </div>
+
+      <div className="mt-6">
+        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-obsidian-muted">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              if (e.target.checked) setConsentError(false);
+            }}
+            aria-invalid={consentError}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--glacial)]"
+          />
+          <span>
+            Acepto que Vórtica use mis datos para responder esta consulta, según su{" "}
+            <Link
+              to="/privacidad"
+              target="_blank"
+              className="font-medium text-glacial underline underline-offset-4"
+            >
+              política de privacidad
+            </Link>
+            . *
+          </span>
+        </label>
+        {consentError && (
+          <p className="mt-1.5 text-xs text-glacial">
+            Debes aceptar para poder enviar tu solicitud.
+          </p>
+        )}
       </div>
 
       <button

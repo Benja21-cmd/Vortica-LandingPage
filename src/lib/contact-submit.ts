@@ -73,10 +73,15 @@ function asText(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-export function parseContactBody(raw: unknown): { values: ContactFormValues; honeypot: string } {
+export function parseContactBody(raw: unknown): {
+  values: ContactFormValues;
+  honeypot: string;
+  consent: boolean;
+} {
   const data = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
     honeypot: asText(data["website"], 200),
+    consent: data["consent"] === true,
     values: {
       name: asText(data["name"], CONTACT_LIMITS.name),
       company: asText(data["company"], CONTACT_LIMITS.company),
@@ -100,10 +105,20 @@ export async function handleContactSubmission(
     return { status: 400, body: { ok: false, error: "Solicitud inválida." } };
   }
 
-  const { values, honeypot } = parseContactBody(raw);
+  const { values, honeypot, consent } = parseContactBody(raw);
 
   // Campo trampa para bots: se responde "ok" sin enviar nada.
   if (honeypot) return { status: 200, body: { ok: true } };
+
+  if (!consent) {
+    return {
+      status: 400,
+      body: {
+        ok: false,
+        error: "Debes aceptar la política de privacidad para enviar el formulario.",
+      },
+    };
+  }
 
   if (Object.keys(validateContactForm(values)).length > 0) {
     return { status: 400, body: { ok: false, error: "Revisa los datos del formulario." } };

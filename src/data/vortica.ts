@@ -231,6 +231,9 @@ export const SERVICE_OPTIONS = [
   "No lo tengo claro, quiero un diagnóstico",
 ] as const;
 
+/** Dirección pública del sitio (URL canónica, metadatos y mapa del sitio). */
+export const SITE_URL = "https://somosvortica.cl";
+
 // BASE_URL es "/" en producción normal y "/Vortica-LandingPage/" en la versión de muestra (GitHub Pages).
 export const LOGO_SRC = `${import.meta.env.BASE_URL}vortica-logo.png`;
 
