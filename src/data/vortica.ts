@@ -10,7 +10,6 @@ export const NAV_LINKS = [
   { label: "Nosotros", href: "#nosotros" },
   { label: "Servicios", href: "#servicios" },
   { label: "Metodología", href: "#metodologia" },
-  { label: "Casos", href: "#casos" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
@@ -36,13 +35,6 @@ export const ABOUT_CONTENT = {
     },
   ],
 } as const;
-
-export const IMPACT_METRICS = [
-  { value: "+120", label: "Marcas asesoradas" },
-  { value: "+38%", label: "Crecimiento promedio en ventas" },
-  { value: "4", label: "Regiones de Chile atendidas" },
-  { value: "98%", label: "Clientes que renuevan" },
-] as const;
 
 export const ECOSYSTEM_ASSETS = [
   {
@@ -161,33 +153,6 @@ export const METHODOLOGY_STEPS = [
   },
 ] as const;
 
-export const CASE_STUDIES = [
-  {
-    sector: "Retail de indumentaria",
-    outcome: "+45% en ventas online",
-    quote:
-      "En cuatro meses reordenaron por completo nuestra identidad de marca y la estrategia de pauta. Las ventas online subieron un 45% y por primera vez sentimos que el marketing tenía un plan claro detrás.",
-    author: "Macarena Rojas",
-    role: "Gerenta General",
-  },
-  {
-    sector: "Startup de logística",
-    outcome: "Procesos comerciales en orden",
-    quote:
-      "El equipo de Vórtica nos ayudó a ordenar procesos internos que llevaban años desordenados. La metodología de cuatro etapas se sintió profesional de principio a fin, con entregables claros cada semana.",
-    author: "Javier Torres",
-    role: "Fundador",
-  },
-  {
-    sector: "Pyme de servicios",
-    outcome: "Salto inmediato de credibilidad",
-    quote:
-      "Necesitábamos una identidad visual seria para competir con marcas más grandes. El manual de marca y el sitio web que entregaron nos dieron un salto de credibilidad inmediato frente a nuestros clientes.",
-    author: "Camila Valdés",
-    role: "Directora de Marketing",
-  },
-] as const;
-
 export const FAQS = [
   {
     question: "¿Qué tipo de empresas pueden trabajar con Vórtica?",
@@ -212,7 +177,7 @@ export const FAQS = [
   {
     question: "Mi empresa ya tiene una marca definida, ¿igual pueden ayudarme?",
     answer:
-      "Por supuesto. Muchos clientes llegan con una marca consolidada y necesitan una auditoría comercial, un refresh visual o potenciar su arquitectura de marketing y CRM sin partir desde cero.",
+      "Por supuesto. Si ya tienes una marca consolidada, podemos partir de una auditoría comercial, un refresh visual o potenciar tu arquitectura de marketing y CRM sin partir desde cero.",
   },
   {
     question: "¿Qué necesito para empezar a trabajar con Vórtica?",

@@ -4,28 +4,47 @@ import { HeroSection } from "@/components/vortica/HeroSection";
 import { EcosystemSection } from "@/components/vortica/EcosystemSection";
 import { AboutSection } from "@/components/vortica/AboutSection";
 import { ServicesSection } from "@/components/vortica/ServicesSection";
-import { MethodologyAndCasesSection } from "@/components/vortica/MethodologyAndCasesSection";
+import { MethodologySection } from "@/components/vortica/MethodologySection";
 import { FaqAndContactSection } from "@/components/vortica/FaqAndContactSection";
 import { Footer } from "@/components/vortica/Footer";
-import { SITE_URL } from "@/data/vortica";
+import { CONTACT_CONFIG, SERVICES, SITE_URL } from "@/data/vortica";
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Vórtica Consultora Estratégica",
+  alternateName: ["Vórtica", "Vórtica Consultora"],
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/vortica-logo.png`,
+  image: `${SITE_URL}/og-image.jpg`,
+  description:
+    "Consultora estratégica en Chile: consultoría de negocios, identidad de marca, performance marketing y automatización CRM. Pide tu diagnóstico gratuito.",
+  email: CONTACT_CONFIG.email,
+  telephone: "+56927618423",
+  areaServed: { "@type": "Country", name: "Chile" },
+  address: { "@type": "PostalAddress", addressLocality: "Concepción", addressCountry: "CL" },
+  availableLanguage: "es",
+  knowsAbout: SERVICES.map((service) => service.title),
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vórtica · Consultora Estratégica, Branding y Performance Marketing" },
+      { title: "Vórtica Consultora Estratégica · Branding y Marketing en Chile" },
       {
         name: "description",
         content:
-          "Transformamos marcas en potencias comerciales. Consultoría estratégica, identidad de marca, performance marketing, CRO y automatización CRM en Chile.",
+          "Consultora estratégica en Chile: consultoría de negocios, identidad de marca, performance marketing y automatización CRM. Pide tu diagnóstico gratuito.",
       },
       {
         property: "og:title",
-        content: "Vórtica · Consultora Estratégica, Branding y Performance Marketing",
+        content: "Vórtica Consultora Estratégica · Branding y Marketing en Chile",
       },
       {
         property: "og:description",
         content:
-          "Estrategia de negocio, identidad de marca y marketing de alta conversión en un solo equipo. +120 marcas asesoradas y +38% crecimiento promedio en ventas.",
+          "Estrategia de negocio, identidad de marca y marketing de alta conversión en un solo equipo. Agenda tu diagnóstico gratuito.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_CL" },
@@ -34,10 +53,22 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "Vórtica Consultora Estratégica · Branding y Marketing en Chile",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Consultora estratégica en Chile: consultoría de negocios, identidad de marca, performance marketing y automatización CRM. Pide tu diagnóstico gratuito.",
+      },
       { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    // Datos estructurados: ayudan a Google a entender qué es Vórtica (nombre, servicios, contacto).
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(ORGANIZATION_JSON_LD) }],
   }),
   component: Index,
 });
@@ -51,7 +82,7 @@ function Index() {
         <EcosystemSection />
         <AboutSection />
         <ServicesSection />
-        <MethodologyAndCasesSection />
+        <MethodologySection />
         <FaqAndContactSection />
       </main>
       <Footer />

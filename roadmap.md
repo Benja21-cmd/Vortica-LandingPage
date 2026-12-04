@@ -26,3 +26,4 @@
 - [x] Preparado para somosvortica.cl: URL canónica y metadatos (og:image), sitemap/robots, tipografías autoalojadas (sin Google Fonts), política de privacidad (/privacidad) y casilla de consentimiento en el formulario.
 - [x] Publicado en Netlify (vortica-consultora.netlify.app) con somosvortica.cl vía Netlify DNS (nameservers cambiados en NIC Chile; pendiente propagación/HTTPS).
 - [x] URL limpia: los enlaces del menú (#contacto, #servicios…) hacen scroll suave sin dejar "#…" en la barra de direcciones (`InPageLinks.tsx`).
+- [x] Preparado para indexar: se quitó la sección "Casos reales" (testimonios y cifras +120 / +38% / 98%) y el enlace "Casos" del menú; título, descripción y metadatos sociales sin cifras; datos estructurados (JSON-LD ProfessionalService) y `robots: index, follow`.
