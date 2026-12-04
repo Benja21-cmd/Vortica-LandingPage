@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/vortica/WhatsAppIcon";
 import { CONTACT_CONFIG, LOGO_SRC, NAV_LINKS, SOCIAL_LINKS } from "@/data/vortica";
 import { EmailLink } from "@/components/vortica/EmailLink";
 
@@ -193,7 +194,7 @@ export function Footer() {
         aria-label="Escríbenos por WhatsApp"
         className="fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glacial sm:bottom-5 sm:right-5 sm:h-13 sm:w-13"
       >
-        <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+        <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
       </a>
     </>
   );

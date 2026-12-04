@@ -1,5 +1,6 @@
 import { EmailLink } from "@/components/vortica/EmailLink";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail } from "lucide-react";
+import { WhatsAppIcon } from "@/components/vortica/WhatsAppIcon";
 import {
   Accordion,
   AccordionContent,
@@ -82,7 +83,7 @@ export function FaqAndContactSection() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 text-sm font-medium text-obsidian-foreground transition-colors hover:text-glacial sm:text-base"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-glacial" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-glacial" />
                   <span>WhatsApp directo · {CONTACT_CONFIG.whatsappDisplay}</span>
                 </a>
               </div>
