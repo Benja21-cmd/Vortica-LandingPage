@@ -7,7 +7,7 @@ import { ServicesSection } from "@/components/vortica/ServicesSection";
 import { MethodologySection } from "@/components/vortica/MethodologySection";
 import { FaqAndContactSection } from "@/components/vortica/FaqAndContactSection";
 import { Footer } from "@/components/vortica/Footer";
-import { CONTACT_CONFIG, SERVICES, SITE_URL } from "@/data/vortica";
+import { CONTACT_CONFIG, SERVICES, SITE_URL, SOCIAL_LINKS } from "@/data/vortica";
 
 const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
@@ -25,6 +25,7 @@ const ORGANIZATION_JSON_LD = {
   areaServed: { "@type": "Country", name: "Chile" },
   address: { "@type": "PostalAddress", addressLocality: "Concepción", addressCountry: "CL" },
   availableLanguage: "es",
+  sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin],
   knowsAbout: SERVICES.map((service) => service.title),
 };
 

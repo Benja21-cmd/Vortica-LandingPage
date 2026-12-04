@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone } from "lucide-react";
-import { CONTACT_CONFIG, LOGO_SRC, NAV_LINKS } from "@/data/vortica";
+import { CONTACT_CONFIG, LOGO_SRC, NAV_LINKS, SOCIAL_LINKS } from "@/data/vortica";
 import { EmailLink } from "@/components/vortica/EmailLink";
 
 const FOOTER_PILLARS = [
@@ -14,6 +14,42 @@ const FOOTER_NAV = [
   { label: "Inicio", href: "#inicio" },
   ...NAV_LINKS,
   { label: "Contacto", href: "#contacto" },
+] as const;
+
+const SOCIAL_ICON_PROPS = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: "h-[1.15rem] w-[1.15rem]",
+  "aria-hidden": true,
+} as const;
+
+function InstagramIcon() {
+  return (
+    <svg {...SOCIAL_ICON_PROPS}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg {...SOCIAL_ICON_PROPS}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+const SOCIAL_ITEMS = [
+  { label: "Instagram de Vórtica", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
+  { label: "LinkedIn de Vórtica", href: SOCIAL_LINKS.linkedin, Icon: LinkedinIcon },
 ] as const;
 
 export function Footer() {
@@ -108,6 +144,22 @@ export function Footer() {
                 >
                   WhatsApp
                 </a>
+              </div>
+
+              <div className="mt-6 flex items-center gap-3">
+                {SOCIAL_ITEMS.map(({ label, href, Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/70 text-foreground transition-colors hover:bg-foreground hover:text-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glacial"
+                  >
+                    <Icon />
+                  </a>
+                ))}
               </div>
 
               <div className="mt-7 border-t border-border pt-4 sm:mt-8">

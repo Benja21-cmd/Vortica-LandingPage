@@ -5,6 +5,11 @@ export const CONTACT_CONFIG = {
     "https://wa.me/56927618423?text=Hola%20V%C3%B3rtica%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20consultor%C3%ADa",
 } as const;
 
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/vorticaconsultora/",
+  linkedin: "https://www.linkedin.com/in/v%C3%B3rtica-estrat%C3%A9gica-67b8a7453/",
+} as const;
+
 export const NAV_LINKS = [
   { label: "El Ecosistema", href: "#ecosistema" },
   { label: "Nosotros", href: "#nosotros" },
