@@ -18,6 +18,7 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Splash } from "@/components/vortica/Splash";
+import { InPageLinks } from "@/components/vortica/InPageLinks";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
@@ -147,6 +148,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <InPageLinks />
       <Toaster position="bottom-right" />
     </QueryClientProvider>
   );

@@ -21,6 +21,8 @@
 - [x] Pantalla de entrada blanca con el isotipo girando como bola; correo abre Gmail en computador; F5 vuelve al inicio.
 - [x] Cifras de impacto con animación (contador escalonado + línea de acento) y escala de escritorio al 90 % (`font-size: 90%` desde 1024 px en `styles.css`).
 - [x] Menú: "El Ecosistema" antes de "Nosotros". Confirmación del formulario rediseñada con animación (check que se dibuja + pasos).
-- [x] Apps Script verificado (implementación activa, acceso "Cualquier usuario", responde y escribe en la hoja). Falta solo crear `GOOGLE_SCRIPT_URL` en Netlify.
+- [x] Apps Script nuevo (cuenta de Vórtica, acceso "Cualquiera") conectado a la hoja CONTACTOS VORTICA WEB; `GOOGLE_SCRIPT_URL` configurada en Netlify y envío verificado en producción.
 - [x] Versión de muestra estática para GitHub Pages (`bun run build:pages`, rama `gh-pages`).
 - [x] Preparado para somosvortica.cl: URL canónica y metadatos (og:image), sitemap/robots, tipografías autoalojadas (sin Google Fonts), política de privacidad (/privacidad) y casilla de consentimiento en el formulario.
+- [x] Publicado en Netlify (vortica-consultora.netlify.app) con somosvortica.cl vía Netlify DNS (nameservers cambiados en NIC Chile; pendiente propagación/HTTPS).
+- [x] URL limpia: los enlaces del menú (#contacto, #servicios…) hacen scroll suave sin dejar "#…" en la barra de direcciones (`InPageLinks.tsx`).
