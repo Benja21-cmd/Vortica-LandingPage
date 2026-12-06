@@ -9,7 +9,7 @@ export function EcosystemSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="vortica-item">
-              <p className="vortica-section-label text-primary">El Ecosistema Vórtica</p>
+              <p className="vortica-section-label text-primary">Ecosistema Vórtica</p>
               <h2 className="vortica-display mt-3 text-[1.65rem] font-bold leading-[1.15] text-foreground sm:text-[2rem] lg:text-[2.35rem]">
                 No entregamos recomendaciones. Entregamos sistemas que funcionan.
               </h2>
