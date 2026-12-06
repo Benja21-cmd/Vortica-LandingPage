@@ -10,7 +10,7 @@ export function AboutSection() {
       <RevealOnScroll className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
           <div className="vortica-item lg:col-span-5">
-            <p className="vortica-section-label text-primary">¿Quiénes somos?</p>
+            <p className="vortica-section-label text-primary">Quiénes somos</p>
             <h2 className="vortica-display mt-3 text-[1.65rem] font-bold leading-[1.15] text-foreground sm:text-[2rem] lg:text-[2.35rem]">
               Estrategia, marca y ventas como un solo conjunto
             </h2>

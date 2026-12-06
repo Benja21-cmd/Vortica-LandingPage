@@ -10,6 +10,17 @@ export const Route = createFileRoute("/privacidad")({
         content:
           "Cómo Vórtica trata los datos personales que recibe a través del formulario de contacto: qué datos, para qué, con quién y cómo ejercer tus derechos.",
       },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: "Política de privacidad · Vórtica Consultora Estratégica" },
+      {
+        property: "og:description",
+        content:
+          "Cómo Vórtica trata los datos personales que recibe a través del formulario de contacto.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "es_CL" },
+      { property: "og:url", content: `${SITE_URL}/privacidad` },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/privacidad` }],
   }),

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import heroArchitecture from "@/assets/hero-architecture.jpg";
+import heroArchitecture from "@/assets/hero-architecture.webp";
 
 // El orden de entrada se define con --i (ver .vortica-enter en styles.css).
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -15,6 +15,8 @@ export function HeroSection() {
         src={heroArchitecture}
         alt=""
         aria-hidden="true"
+        width={1792}
+        height={1008}
         fetchPriority="high"
         decoding="async"
         className="vortica-enter-fade pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-95"

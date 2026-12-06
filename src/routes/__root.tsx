@@ -141,13 +141,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es-CL" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
         <Splash />
         {children}
+        {/* Muestra de inmediato los bloques que ya están en pantalla (sin esperar a que cargue
+            todo el JavaScript); el resto sigue apareciendo al hacer scroll. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var h=window.innerHeight;document.querySelectorAll('.vortica-item').forEach(function(e){if(e.getBoundingClientRect().top<h*0.96)e.setAttribute('data-visible','true')})}catch(e){}})()",
+          }}
+        />
         <Scripts />
       </body>
     </html>

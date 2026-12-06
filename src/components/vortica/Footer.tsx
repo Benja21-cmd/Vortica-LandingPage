@@ -62,7 +62,14 @@ export function Footer() {
             <div className="md:col-span-4">
               <a href="#inicio" className="inline-flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-obsidian p-1.5">
-                  <img src={LOGO_SRC} alt="Logo Vórtica" className="h-full w-full object-contain" />
+                  <img
+                    src={LOGO_SRC}
+                    alt="Logo Vórtica"
+                    width={320}
+                    height={305}
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                  />
                 </span>
                 <div className="flex flex-col leading-none">
                   <span className="font-display text-lg font-extrabold tracking-[0.15em] text-foreground">

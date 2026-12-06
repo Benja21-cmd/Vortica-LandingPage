@@ -29,6 +29,8 @@ export function Navbar() {
           <img
             src={LOGO_SRC}
             alt="Logo Vórtica"
+            width={320}
+            height={305}
             className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(127,221,230,0.22)] transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11"
           />
           <span className="flex flex-col leading-none">

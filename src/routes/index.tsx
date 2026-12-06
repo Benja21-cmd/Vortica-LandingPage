@@ -7,41 +7,110 @@ import { ServicesSection } from "@/components/vortica/ServicesSection";
 import { MethodologySection } from "@/components/vortica/MethodologySection";
 import { FaqAndContactSection } from "@/components/vortica/FaqAndContactSection";
 import { Footer } from "@/components/vortica/Footer";
-import { CONTACT_CONFIG, SERVICES, SITE_URL, SOCIAL_LINKS } from "@/data/vortica";
+import { CONTACT_CONFIG, FAQS, SERVICES, SITE_URL, SOCIAL_LINKS } from "@/data/vortica";
 
-const ORGANIZATION_JSON_LD = {
+const TITLE = "Vórtica Consultora Estratégica · Branding y Marketing en Chile";
+
+const DESCRIPTION =
+  "Consultora estratégica en Concepción y todo Chile: consultoría de negocios, branding, marketing digital y automatización CRM. Pide tu diagnóstico gratis.";
+
+// Datos estructurados: le explican a Google qué es Vórtica, qué ofrece, dónde trabaja y
+// cómo contactarla. Todo sale de los mismos datos que se muestran en la página.
+const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${SITE_URL}/#organization`,
-  name: "Vórtica Consultora Estratégica",
-  alternateName: ["Vórtica", "Vórtica Consultora"],
-  url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/vortica-logo.png`,
-  image: `${SITE_URL}/og-image.jpg`,
-  description:
-    "Consultora estratégica en Chile: consultoría de negocios, identidad de marca, performance marketing y automatización CRM. Pide tu diagnóstico gratuito.",
-  email: CONTACT_CONFIG.email,
-  telephone: "+56927618423",
-  areaServed: { "@type": "Country", name: "Chile" },
-  address: { "@type": "PostalAddress", addressLocality: "Concepción", addressCountry: "CL" },
-  availableLanguage: "es",
-  sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin],
-  knowsAbout: SERVICES.map((service) => service.title),
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Vórtica Consultora Estratégica",
+      alternateName: ["Vórtica", "Vórtica Consultora", "Vortica Consultora"],
+      url: `${SITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/vortica-logo.png`,
+        width: 900,
+        height: 859,
+      },
+      image: `${SITE_URL}/og-image.jpg`,
+      description: DESCRIPTION,
+      email: CONTACT_CONFIG.email,
+      telephone: "+56927618423",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Concepción",
+        addressRegion: "Biobío",
+        addressCountry: "CL",
+      },
+      areaServed: [
+        { "@type": "City", name: "Concepción" },
+        { "@type": "Country", name: "Chile" },
+      ],
+      availableLanguage: "es",
+      sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin],
+      knowsAbout: SERVICES.map((service) => service.title),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "ventas",
+        telephone: "+56927618423",
+        email: CONTACT_CONFIG.email,
+        areaServed: "CL",
+        availableLanguage: "es",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios de Vórtica",
+        itemListElement: SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.summary,
+            provider: { "@id": `${SITE_URL}/#organization` },
+            areaServed: "CL",
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Vórtica Consultora Estratégica",
+      inLanguage: "es-CL",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "es-CL",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/og-image.jpg` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vórtica Consultora Estratégica · Branding y Marketing en Chile" },
+      { title: TITLE },
       {
         name: "description",
-        content:
-          "Consultora estratégica en Chile: consultoría de negocios, identidad de marca, performance marketing y automatización CRM. Pide tu diagnóstico gratuito.",
+        content: DESCRIPTION,
       },
-      {
-        property: "og:title",
-        content: "Vórtica Consultora Estratégica · Branding y Marketing en Chile",
-      },
+      { property: "og:title", content: TITLE },
       {
         property: "og:description",
         content:
@@ -54,22 +123,27 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Vórtica Consultora Estratégica: estrategia, marca y ventas",
+      },
+      {
+        name: "twitter:image:alt",
+        content: "Vórtica Consultora Estratégica: estrategia, marca y ventas",
+      },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "Vórtica Consultora Estratégica · Branding y Marketing en Chile",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "Consultora estratégica en Chile: consultoría de negocios, identidad de marca, performance marketing y automatización CRM. Pide tu diagnóstico gratuito.",
-      },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "es-CL", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
+    ],
     // Datos estructurados: ayudan a Google a entender qué es Vórtica (nombre, servicios, contacto).
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(ORGANIZATION_JSON_LD) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(STRUCTURED_DATA) }],
   }),
   component: Index,
 });

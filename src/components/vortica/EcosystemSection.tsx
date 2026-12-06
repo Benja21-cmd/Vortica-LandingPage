@@ -1,4 +1,4 @@
-import ecosystemEditorial from "@/assets/ecosystem-editorial.jpg";
+import ecosystemEditorial from "@/assets/ecosystem-editorial.webp";
 import { ECOSYSTEM_ASSETS } from "@/data/vortica";
 import { RevealOnScroll } from "@/components/vortica/RevealOnScroll";
 
@@ -24,7 +24,10 @@ export function EcosystemSection() {
                 src={ecosystemEditorial}
                 alt="Manual de marca corporativo y herramientas de arquitectura estratégica de Vórtica"
                 className="aspect-[16/9] max-h-48 w-full object-cover object-center sm:max-h-56 lg:aspect-[4/3] lg:max-h-none"
+                width={1400}
+                height={1050}
                 loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
