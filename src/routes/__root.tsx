@@ -90,14 +90,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vórtica Consultora" },
+      { title: "Vórtica Consultora Estratégica" },
       {
         name: "description",
         content:
           "Consultoría estratégica, arquitectura de marca y performance marketing enfocado en acelerar el crecimiento comercial en Chile.",
       },
       { name: "author", content: "Vórtica Consultoría Estratégica" },
-      { property: "og:title", content: "Vórtica Consultora" },
+      { property: "og:title", content: "Vórtica Consultora Estratégica" },
       {
         property: "og:description",
         content:

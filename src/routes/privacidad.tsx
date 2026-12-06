@@ -4,14 +4,14 @@ import { CONTACT_CONFIG, LOGO_SRC, SITE_URL } from "@/data/vortica";
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
     meta: [
-      { title: "Política de privacidad · Vórtica Consultora" },
+      { title: "Política de privacidad · Vórtica Consultora Estratégica" },
       {
         name: "description",
         content:
           "Cómo Vórtica trata los datos personales que recibe a través del formulario de contacto: qué datos, para qué, con quién y cómo ejercer tus derechos.",
       },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Política de privacidad · Vórtica Consultora" },
+      { property: "og:title", content: "Política de privacidad · Vórtica Consultora Estratégica" },
       {
         property: "og:description",
         content:

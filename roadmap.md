@@ -33,3 +33,4 @@
 - [x] Pantalla de entrada (remolino) acortada de ~2,6 s a ~1,1 s (una vuelta) para mejorar LCP.
 - [x] Velocidad: portada y privacidad se generan como HTML estático al publicar (scripts/prerender.mjs, sirve desde la red de Netlify en vez de la función del servidor) + precarga de las 3 tipografías principales.
 - [x] Título de la portada = 'Vórtica Consultora' y nombre del sitio (WebSite/organización) unificado; menú 'Ecosistema' y etiqueta 'Ecosistema Vórtica' sin 'El'.
+- [x] Nombre del sitio para Google = 'Vórtica Consultora Estratégica' (alternativos: Vórtica Consultora, Vórtica); título azul con keywords; menú y etiqueta 'Ecosistema' sin 'El'.
