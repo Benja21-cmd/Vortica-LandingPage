@@ -6,11 +6,11 @@
   NODE_VERSION = "22"
 
 # Cabeceras de seguridad básicas para todo el sitio
-# La política de privacidad se guarda como /privacidad/index.html; esta regla hace que
+# La política de privacidad se guarda como privacidad.html; esta regla asegura que
 # /privacidad (sin barra final) la sirva directo, sin redirigir.
 [[redirects]]
   from = "/privacidad"
-  to = "/privacidad/index.html"
+  to = "/privacidad.html"
   status = 200
 
 [[headers]]

@@ -26,10 +26,12 @@ try {
     if (res.status !== 200 || !html.includes("<!DOCTYPE html>") || !html.includes("Vórtica")) {
       throw new Error(`${route}: respuesta inesperada (${res.status})`);
     }
-    const dir = route === "/" ? "dist" : `dist${route}`;
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(`${dir}/index.html`, html);
-    console.log(`[prerender] ${route} → ${dir}/index.html (${Math.round(html.length / 1024)} KB)`);
+    // "/" → dist/index.html; "/privacidad" → dist/privacidad.html (sin carpeta: así Netlify la
+    // sirve en /privacidad sin redirigir a /privacidad/).
+    const file = route === "/" ? "dist/index.html" : `dist${route}.html`;
+    mkdirSync("dist", { recursive: true });
+    writeFileSync(file, html);
+    console.log(`[prerender] ${route} → ${file} (${Math.round(html.length / 1024)} KB)`);
   }
 } catch (error) {
   console.warn("[prerender] No se pudo generar el HTML estático; se usará el servidor.", error);
