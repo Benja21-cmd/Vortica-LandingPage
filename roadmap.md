@@ -30,4 +30,4 @@
 - [x] Footer: íconos de Instagram y LinkedIn (enlaces directos a los perfiles) y `sameAs` en los datos estructurados; badge 'Powered by Netlify' desactivado desde el panel de Netlify.
 - [x] Favicon para Google: favicon.ico (48), 96, 192 y apple-touch-icon con el logo (Google exige múltiplos de 48 px).
 - [x] SEO completo (5 dic 2026): datos estructurados en @graph (ProfessionalService con catálogo de servicios, WebSite, WebPage, FAQPage), descripción con "Concepción", hreflang es-CL, lang es-CL, og/twitter completos en ambas páginas, robots.txt (bloquea /api/), sitemap con lastmod y prioridad, cabeceras HSTS y caché; imágenes a WebP (hero 320→60 KB, ecosistema 460→80 KB), logo liviano de 320 px (160→45 KB), dimensiones en imágenes; bloques visibles al instante sin esperar al JS.
-- [ ] Pendiente decisión: la pantalla de entrada (splash) retrasa ~2,1 s lo que se ve; afecta la métrica LCP en la primera visita de cada sesión.
+- [x] Pantalla de entrada (remolino) acortada de ~2,6 s a ~1,1 s (una vuelta) para mejorar LCP.

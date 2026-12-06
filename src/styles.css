@@ -348,13 +348,13 @@
  * Solo existe si el script del <head> marcó <html class="splash-active"> (una vez por
  * sesión). Sin JS nunca se muestra. La línea de tiempo es 100 % CSS, así que no depende
  * de que React hidrate. Solo anima transform y opacity (compuestos por GPU, sin repintados).
- * Duración total: ~2,6 s. */
+ * Duración total: ~1,1 s. */
 .vortica-splash {
   display: none;
 }
 
 html.splash-active {
-  --splash-delay: 2.1s;
+  --splash-delay: 0.8s;
 }
 
 html.splash-active.splash-skip {
@@ -373,7 +373,7 @@ html.splash-active .vortica-splash {
   background: #fff;
   color: oklch(0.3 0.07 252);
   cursor: pointer;
-  animation: vortica-splash-out 500ms ease-in-out 2.1s forwards;
+  animation: vortica-splash-out 300ms ease-in-out 0.8s forwards;
 }
 
 html.splash-active.splash-skip .vortica-splash {
@@ -390,8 +390,8 @@ html.splash-active.splash-skip .vortica-splash {
   width: clamp(112px, 24vw, 160px);
   height: auto;
   animation:
-    vortica-fade 350ms ease-out both,
-    vortica-splash-spin 1900ms cubic-bezier(0.45, 0.05, 0.2, 1) both;
+    vortica-fade 250ms ease-out both,
+    vortica-splash-spin 800ms cubic-bezier(0.45, 0.05, 0.2, 1) both;
   will-change: transform, opacity;
 }
 
@@ -401,7 +401,7 @@ html.splash-active.splash-skip .vortica-splash {
   align-items: center;
   gap: 0.6rem;
   text-align: center;
-  animation: vortica-fade 700ms ease-out 500ms both;
+  animation: vortica-fade 400ms ease-out 250ms both;
 }
 
 .vortica-splash__name {
@@ -428,7 +428,7 @@ html.splash-active.splash-skip .vortica-splash {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(720deg);
+    transform: rotateY(360deg);
   }
 }
 
@@ -446,11 +446,11 @@ html.splash-active.splash-skip .vortica-splash {
 /* Reducir movimiento: sin giro, solo aparece y se va. */
 @media (prefers-reduced-motion: reduce) {
   html.splash-active {
-    --splash-delay: 1.3s;
+    --splash-delay: 0.6s;
   }
 
   html.splash-active .vortica-splash {
-    animation-delay: 1.3s;
+    animation-delay: 0.6s;
   }
 
   .vortica-splash__mark {
@@ -458,7 +458,7 @@ html.splash-active.splash-skip .vortica-splash {
   }
 
   .vortica-splash__text {
-    animation-delay: 250ms;
+    animation-delay: 150ms;
   }
 }
 
