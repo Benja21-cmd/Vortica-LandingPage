@@ -28,3 +28,4 @@
 - [x] URL limpia: los enlaces del menú (#contacto, #servicios…) hacen scroll suave sin dejar "#…" en la barra de direcciones (`InPageLinks.tsx`).
 - [x] Preparado para indexar: se quitó la sección "Casos reales" (testimonios y cifras +120 / +38% / 98%) y el enlace "Casos" del menú; título, descripción y metadatos sociales sin cifras; datos estructurados (JSON-LD ProfessionalService) y `robots: index, follow`.
 - [x] Footer: íconos de Instagram y LinkedIn (enlaces directos a los perfiles) y `sameAs` en los datos estructurados; badge 'Powered by Netlify' desactivado desde el panel de Netlify.
+- [x] Favicon para Google: favicon.ico (48), 96, 192 y apple-touch-icon con el logo (Google exige múltiplos de 48 px).
