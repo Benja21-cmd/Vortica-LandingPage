@@ -9,7 +9,7 @@ import { FaqAndContactSection } from "@/components/vortica/FaqAndContactSection"
 import { Footer } from "@/components/vortica/Footer";
 import { CONTACT_CONFIG, FAQS, SERVICES, SITE_URL, SOCIAL_LINKS } from "@/data/vortica";
 
-const TITLE = "Vórtica Consultora Estratégica · Branding y Marketing en Chile";
+const TITLE = "Vórtica Consultora";
 
 const DESCRIPTION =
   "Consultora estratégica en Concepción y todo Chile: consultoría de negocios, branding, marketing digital y automatización CRM. Pide tu diagnóstico gratis.";
@@ -22,8 +22,8 @@ const STRUCTURED_DATA = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#organization`,
-      name: "Vórtica Consultora Estratégica",
-      alternateName: ["Vórtica", "Vórtica Consultora", "Vortica Consultora"],
+      name: "Vórtica Consultora",
+      alternateName: ["Vórtica", "Vortica Consultora", "Vórtica Consultora Estratégica"],
       url: `${SITE_URL}/`,
       logo: {
         "@type": "ImageObject",
@@ -75,7 +75,8 @@ const STRUCTURED_DATA = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Vórtica Consultora Estratégica",
+      name: "Vórtica Consultora",
+      alternateName: ["Vórtica", "Vortica Consultora", "Vórtica Consultora Estratégica"],
       inLanguage: "es-CL",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -118,7 +119,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_CL" },
-      { property: "og:site_name", content: "Vórtica Consultora Estratégica" },
+      { property: "og:site_name", content: "Vórtica Consultora" },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
       { property: "og:image:width", content: "1200" },

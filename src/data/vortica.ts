@@ -11,7 +11,7 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "El Ecosistema", href: "#ecosistema" },
+  { label: "Ecosistema", href: "#ecosistema" },
   { label: "Nosotros", href: "#nosotros" },
   { label: "Servicios", href: "#servicios" },
   { label: "Metodología", href: "#metodologia" },

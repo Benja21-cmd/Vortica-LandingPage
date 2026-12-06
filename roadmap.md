@@ -32,3 +32,4 @@
 - [x] SEO completo (5 dic 2026): datos estructurados en @graph (ProfessionalService con catálogo de servicios, WebSite, WebPage, FAQPage), descripción con "Concepción", hreflang es-CL, lang es-CL, og/twitter completos en ambas páginas, robots.txt (bloquea /api/), sitemap con lastmod y prioridad, cabeceras HSTS y caché; imágenes a WebP (hero 320→60 KB, ecosistema 460→80 KB), logo liviano de 320 px (160→45 KB), dimensiones en imágenes; bloques visibles al instante sin esperar al JS.
 - [x] Pantalla de entrada (remolino) acortada de ~2,6 s a ~1,1 s (una vuelta) para mejorar LCP.
 - [x] Velocidad: portada y privacidad se generan como HTML estático al publicar (scripts/prerender.mjs, sirve desde la red de Netlify en vez de la función del servidor) + precarga de las 3 tipografías principales.
+- [x] Título de la portada = 'Vórtica Consultora' y nombre del sitio (WebSite/organización) unificado; menú 'Ecosistema' y etiqueta 'Ecosistema Vórtica' sin 'El'.
